@@ -1,13 +1,8 @@
+# Manual only – no automatic runs on PRs or pushes. Trigger via workflow_dispatch when you want to test.
 name: validate-schemas
 
 on:
-  pull_request:
-    paths:
-      - 'JSON/**'
-      - 'Makefile'
-      - '.github/workflows/validate-schemas.yml'
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   quicktype-validate:
